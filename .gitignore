@@ -1,0 +1,4 @@
+venv/
+log/
+*.jsonl
+__pycache__/
