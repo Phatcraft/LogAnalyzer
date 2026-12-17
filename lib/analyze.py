@@ -56,8 +56,3 @@ def analyze(path="lanl.jsonl", out="results.jsonl", model="qwen2.5:3b", size=20,
             w.write(json.dumps(result, ensure_ascii=False) + "\n")
             w.flush()
             print(f"[{i + 1}] label={rec['label']} pred={pred} {host}")
-
-    tp, fp, fn = count[1, 1], count[0, 1], count[1, 0]
-    print(f"TP={tp} FP={fp} FN={fn} TN={count[0, 0]}")
-    print(f"Precision={tp / max(tp + fp, 1):.3f} Recall={tp / max(tp + fn, 1):.3f} "
-          f"F1={2 * tp / max(2 * tp + fp + fn, 1):.3f}")
